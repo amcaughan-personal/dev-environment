@@ -40,6 +40,7 @@ nothing secret or personal in this repo: it's public.
 | [`explain-repo`](skills/explain-repo/SKILL.md) | Learning a codebase from its core outwards |
 | [`determine-ci-permissions`](skills/determine-ci-permissions/SKILL.md) | Least-privilege CI roles, worked out up front |
 | [`determine-conventions`](skills/determine-conventions/SKILL.md) | Reusing what a codebase already has |
+| [`streamline-repo`](skills/streamline-repo/SKILL.md) | Improving a codebase's structure where it's making work harder |
 
 `install.sh` links them into `~/.agents/skills`, which most agents read, and `~/.claude/skills` for
 Claude Code. Edits take effect through the links; run it again after adding or renaming one. Skills
