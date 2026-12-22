@@ -8,8 +8,8 @@ My development environment, in three parts:
 - **Agent skills** (`skills/`, linked by `install.sh`): short guides that coding agents load when a
   task calls for one. They follow the open [Agent Skills](https://agentskills.io) format, so they
   aren't tied to one agent or model.
-- **Dev container base image** (`devcontainer-base/`): Ubuntu with the AWS CLI and
-  [mise](https://mise.jdx.dev), for amd64 and arm64, published as
+- **Dev container base image** (`devcontainer-base/`): Ubuntu with the AWS CLI,
+  [mise](https://mise.jdx.dev) and [pre-commit](https://pre-commit.com), for amd64 and arm64, published as
   `ghcr.io/amcaughan-personal/devcontainer-base`. Each repo's `.devcontainer/` starts from it
   (pinned by digest) and installs its own tool versions from `.tool-versions`.
 
