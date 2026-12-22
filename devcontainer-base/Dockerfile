@@ -1,6 +1,6 @@
 # checkov:skip=CKV_DOCKER_2:Development environment, not a long-running service
-# Base image for the org's dev containers: Ubuntu, the AWS CLI and mise, for linux/amd64 and
-# linux/arm64. Published to ghcr.io/amcaughan-personal/devcontainer-base by
+# Base image for the org's dev containers: Ubuntu, the AWS CLI, mise and pre-commit, for
+# linux/amd64 and linux/arm64. Published to ghcr.io/amcaughan-personal/devcontainer-base by
 # .github/workflows/devcontainer-base.yml. Each repo's .devcontainer/Dockerfile starts from it
 # (pinned by digest) and runs `mise install` for its own .tool-versions. Personal shell
 # settings come from the dotfiles, not from here.
@@ -20,6 +20,8 @@ ARG SSM_PLUGIN_SHA256_ARM64=914eeca87b18b55356c58be197080f73742b3ca60d3823f0a456
 ARG MISE_VERSION=v2026.11.8
 ARG MISE_SHA256_AMD64=d2d5a46f507bba772686e2c8f2316b3a4439dac49a37a30db5c0e7bb077c5431
 ARG MISE_SHA256_ARM64=b36da3c4892380325d44dee3678ba618de191254d8a4aed8011ee66b28a6cbd7
+ARG PRE_COMMIT_VERSION=4.7.0
+ARG PRE_COMMIT_SHA256=393488513aed286d7a5a978a1fe79b2f5a8802927242a2d241ff10c1a8e8c885
 
 # Basic command-line tools.
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -55,14 +57,19 @@ RUN if [ "${TARGETARCH:-amd64}" = arm64 ]; then arch=arm64 sha="$MISE_SHA256_ARM
   tar -xzf /tmp/mise.tar.gz -C /tmp && install -m 0755 /tmp/mise/bin/mise /usr/local/bin/mise; \
   rm -rf /tmp/mise /tmp/mise.tar.gz
 
+# pre-commit, which runs each repo's commit checks: one file for every CPU, run by python3.
+RUN curl -fsSL "https://github.com/pre-commit/pre-commit/releases/download/v${PRE_COMMIT_VERSION}/pre-commit-${PRE_COMMIT_VERSION}.pyz" -o /tmp/pre-commit; \
+  echo "${PRE_COMMIT_SHA256}  /tmp/pre-commit" | sha256sum -c -; \
+  install -m 0755 /tmp/pre-commit /usr/local/bin/pre-commit && rm -f /tmp/pre-commit
+
 USER dev
 # mise is pinned above and updated with this image, so skip its "new version available" notice.
 ENV MISE_YES=1 \
     MISE_HIDE_UPDATE_WARNING=1 \
     PATH=/home/dev/.local/share/mise/shims:$PATH
 
-# Fail the build if either tool doesn't run.
-RUN aws --version && mise --version
+# Fail the build if any of them doesn't run.
+RUN aws --version && mise --version && pre-commit --version
 
 WORKDIR /workspace
 CMD ["/bin/bash"]
