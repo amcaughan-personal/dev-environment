@@ -23,4 +23,10 @@ jobs:
           ./install.sh && ./install.sh
           test "$(grep -c 'dotfiles/bashrc.sh' "$HOME/.bashrc")" -eq 1
           test -L "$HOME/.vimrc"
+          for skill in skills/*/; do
+            name="$(basename "$skill")"
+            grep -qx "name: $name" "$skill/SKILL.md"
+            grep -q '^description: .' "$skill/SKILL.md"
+            for dir in .agents .claude; do test -f "$HOME/$dir/skills/$name/SKILL.md"; done
+          done
           bash -ic 'type parse_git_branch >/dev/null && alias gs >/dev/null && echo "prompt and aliases load"'
