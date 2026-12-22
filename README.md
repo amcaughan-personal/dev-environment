@@ -35,6 +35,7 @@ nothing secret or personal in this repo: it's public.
 |---|---|
 | [`ship-pr`](skills/ship-pr/SKILL.md) | Taking a change from branch to merge |
 | [`apply-terraform`](skills/apply-terraform/SKILL.md) | Planning, reviewing and applying infrastructure changes |
+| [`update-dependencies`](skills/update-dependencies/SKILL.md) | Updating dependencies, or clearing a backlog of update PRs |
 | [`fresh-eyes`](skills/fresh-eyes/SKILL.md) | An honest, independent assessment |
 | [`explain-repo`](skills/explain-repo/SKILL.md) | Learning a codebase from its core outwards |
 | [`determine-ci-permissions`](skills/determine-ci-permissions/SKILL.md) | Least-privilege CI roles, worked out up front |
