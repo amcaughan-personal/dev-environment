@@ -26,7 +26,8 @@ a good answer when it's true.
 5. **Propose a short list, best first.** For each: the evidence, what gets easier, what it costs or
    risks, and the smallest version worth doing. Say what you'd leave alone and why. Let the user pick.
 6. **Make one change at a time,** each its own PR with behaviour unchanged. Where tests don't cover
-   the code being moved, add them first. Move every use over and remove the old way, or it becomes
-   one more way of doing it.
+   the code being moved, add them first. Check what the code gets from where it runs, such as
+   secrets, permissions and paths, and that it still will after the move. Try it with one use, then
+   move the rest over and remove the old way, or it becomes one more way of doing it.
 7. **Make it stick.** Write the chosen way, with its reason, where people and agents will read it
    before starting, and point to a good example. If breaking it would be easy to miss, add a check.
