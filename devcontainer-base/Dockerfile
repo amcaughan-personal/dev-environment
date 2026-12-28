@@ -4,7 +4,7 @@
 # .github/workflows/devcontainer-base.yml. Each repo's .devcontainer/Dockerfile starts from it
 # (pinned by digest) and runs `mise install` for its own .tool-versions. Personal shell
 # settings come from the dotfiles, not from here.
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289
+FROM ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
 ENV DEBIAN_FRONTEND=noninteractive
 
 # Set by the builder (amd64 or arm64); plain `docker build` leaves it empty, meaning amd64.
